@@ -1,7 +1,7 @@
 # @godui/cli
 
 One command to add the [GodUI MCP server](https://www.npmjs.com/package/@godui/mcp)
-to your AI IDE. It writes the MCP config for you, so you don't edit JSON by hand.
+to your AI client. It writes the MCP config for you, so you don't edit JSON by hand.
 
 ## Usage
 
@@ -9,7 +9,7 @@ to your AI IDE. It writes the MCP config for you, so you don't edit JSON by hand
 npx @godui/cli@latest install cursor
 ```
 
-Then **restart your IDE** and ask it for any GodUI component.
+Then **restart your client** and ask it for any GodUI component.
 
 ### Supported clients
 
@@ -22,6 +22,7 @@ npx @godui/cli@latest install <client>
 - `claude` (Claude Desktop)
 - `cline`
 - `roo-cline`
+- `rovo` ([Rovo CLI](https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta))
 
 The command merges the GodUI server into the client's existing MCP config
 (creating it if needed) without touching your other servers.
@@ -45,6 +46,10 @@ for the live-registry rollback and audit contract.
   }
 }
 ```
+
+For Rovo CLI, `godui install rovo` writes to `~/.rovo/mcp.json` and adds
+`"transport": "stdio"` to the `godui` entry. The older `~/.rovodev` directory
+is left alone.
 
 Prefer to do it by hand? See the [Manual install](https://godui.design/docs/mcp).
 

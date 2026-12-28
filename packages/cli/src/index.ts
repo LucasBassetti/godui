@@ -10,7 +10,7 @@ import {
   SUPPORTED_CLIENTS,
 } from "./install.js";
 
-const HELP = `godui — install the GodUI MCP server into your AI IDE
+const HELP = `godui — install the GodUI MCP server into your AI client
 
 Usage:
   godui install <client>
@@ -22,7 +22,7 @@ Examples:
   npx @godui/cli@latest install cursor
   pnpm dlx @godui/cli@latest install claude
 
-After running, restart your IDE. Then ask it for any GodUI component.`;
+After running, restart your client. Then ask it for any GodUI component.`;
 
 function currentEnv(): PlatformEnv {
   return {
@@ -80,7 +80,7 @@ function run(argv: string[]) {
     // ENOENT — first install, start from an empty config.
   }
 
-  const merged = mergeMcpConfig(existing);
+  const merged = mergeMcpConfig(existing, client);
 
   try {
     mkdirSync(dirname(configPath), { recursive: true });
@@ -92,7 +92,7 @@ function run(argv: string[]) {
   console.log(`✔ Added the GodUI MCP server to ${client}.`);
   console.log(`  ${configPath}`);
   console.log("");
-  console.log("Restart your IDE, then ask it to add any GodUI component.");
+  console.log("Restart your client, then ask it to add any GodUI component.");
 }
 
 run(process.argv.slice(2));
