@@ -3,7 +3,13 @@
 
 import { join } from "node:path";
 
-export type ClientId = "cursor" | "windsurf" | "claude" | "cline" | "roo-cline";
+export type ClientId =
+  | "cursor"
+  | "windsurf"
+  | "claude"
+  | "cline"
+  | "roo-cline"
+  | "rovo";
 
 export const SUPPORTED_CLIENTS: ClientId[] = [
   "cursor",
@@ -11,6 +17,7 @@ export const SUPPORTED_CLIENTS: ClientId[] = [
   "claude",
   "cline",
   "roo-cline",
+  "rovo",
 ];
 
 /** Accept a few friendly aliases for client names. */
@@ -25,6 +32,7 @@ export function normalizeClient(input: string): ClientId | undefined {
     roo: "roo-cline",
     "roo-cline": "roo-cline",
     roocode: "roo-cline",
+    rovo: "rovo",
   };
   return aliases[value];
 }
@@ -66,6 +74,9 @@ export function getConfigPath(client: ClientId, env: PlatformEnv): string {
   switch (client) {
     case "cursor":
       return join(home, ".cursor", "mcp.json");
+
+    case "rovo":
+      return join(home, ".rovo", "mcp.json");
 
     case "windsurf":
       return join(home, ".codeium", "windsurf", "mcp_config.json");
@@ -136,6 +147,7 @@ type McpConfig = {
  */
 export function mergeMcpConfig(
   existing: McpConfig | null | undefined,
+  client: ClientId,
 ): McpConfig {
   const base: McpConfig =
     existing && typeof existing === "object" ? existing : {};
@@ -143,7 +155,10 @@ export function mergeMcpConfig(
     ...base,
     mcpServers: {
       ...(base.mcpServers ?? {}),
-      [GODUI_SERVER_KEY]: GODUI_SERVER,
+      [GODUI_SERVER_KEY]:
+        client === "rovo"
+          ? { ...GODUI_SERVER, transport: "stdio" }
+          : GODUI_SERVER,
     },
   };
 }
